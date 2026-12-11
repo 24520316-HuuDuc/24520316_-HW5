@@ -1,0 +1,32 @@
+# Render Blueprint — deploy backend EX3 (Render Dashboard > New > Blueprint > chọn repo)
+# Biến có sync: false sẽ được Render hỏi khi tạo service — dán giá trị từ server/.env của bạn.
+services:
+  - type: web
+    name: hw3-chat-api
+    runtime: node
+    rootDir: EX3/server
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: CORS_ORIGIN
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_CLIENT_EMAIL
+        sync: false
+      - key: FIREBASE_PRIVATE_KEY
+        sync: false
+      - key: PUSHER_APP_ID
+        sync: false
+      - key: PUSHER_KEY
+        sync: false
+      - key: PUSHER_SECRET
+        sync: false
+      - key: PUSHER_CLUSTER
+        sync: false

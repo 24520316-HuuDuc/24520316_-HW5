@@ -1,0 +1,23 @@
+# HW2 WebMCP Evidence Copilot — chính sách crawler
+# Cho phép đọc trang chủ và thư mục máy-đọc-được; chặn mọi đường dẫn ghi/nội bộ.
+
+User-agent: *
+Allow: /$
+Allow: /llms.txt
+Allow: /robots.txt
+Disallow: /api/
+Disallow: /drafts
+
+# Crawler thu thập dữ liệu huấn luyện AI: không cho phép
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+Allow: /llms.txt
